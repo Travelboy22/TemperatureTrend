@@ -59,7 +59,9 @@ public final class ReadoutLayer {
         Vector2i iconPos = ConfigSettings.BODY_ICON_POS.get();
         int iconOffset = advanced && ConfigSettings.MOVE_BODY_ICON_WHEN_ADVANCED.get() ? 54 : 47;
         int centreX = graphics.guiWidth() / 2 + iconPos.x() + TrendConfig.READOUT_X.get();
-        int y = graphics.guiHeight() - iconOffset + iconPos.y() - 11 + TrendConfig.READOUT_Y.get();
+        // 13 above the icon's top: clear of the flame or ice frame Cold Sweat draws around the icon,
+        // which reaches up to 4 pixels above it while it bobs.
+        int y = graphics.guiHeight() - iconOffset + iconPos.y() - 13 + TrendConfig.READOUT_Y.get();
 
         Font font = mc.font;
         int now = (int) Math.round(BodyTrend.current());
