@@ -28,6 +28,9 @@ neoForge {
 
     runs {
         client { client() }
+        // Dedicated server for multiplayer tests. The mod is client only (@Mod dist = CLIENT), so the
+        // server loads nothing of it; this checks that clients with it play fine on a server.
+        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
         configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
 
