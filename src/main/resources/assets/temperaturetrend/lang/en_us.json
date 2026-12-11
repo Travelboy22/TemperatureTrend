@@ -1,0 +1,15 @@
+{
+  "temperaturetrend.readout.separator": " -> ",
+  "temperaturetrend.configuration.title": "Temperature Trend",
+  "temperaturetrend.configuration.arrow": "Arrow",
+  "temperaturetrend.configuration.showArrow": "Show arrow",
+  "temperaturetrend.configuration.twoStrengths": "Double arrow when fast",
+  "temperaturetrend.configuration.steadyBelow": "Steady below (per second)",
+  "temperaturetrend.configuration.fastFrom": "Fast from (per second)",
+  "temperaturetrend.configuration.sampleTicks": "Measured over (ticks)",
+  "temperaturetrend.configuration.readout": "Readout",
+  "temperaturetrend.configuration.mode": "Show readout",
+  "temperaturetrend.configuration.forecastSeconds": "Look ahead (seconds)",
+  "temperaturetrend.configuration.offsetX": "Readout X offset",
+  "temperaturetrend.configuration.offsetY": "Readout Y offset"
+}

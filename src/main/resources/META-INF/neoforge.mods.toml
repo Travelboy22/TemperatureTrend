@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="temperaturetrend"
+version="${mod_version}"
+displayName="Temperature Trend"
+authors="Travelboy22"
+description='''A Cold Sweat add-on. The face in the middle of Cold Sweat's body temperature gauge becomes an arrow that shows whether you are warming up or cooling down, and holding Shift shows your body temperature now and where it is heading. Client only; servers do not need it.'''
+# Client only: lets clients with or without it join any server
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="temperaturetrend.mixins.json"
+
+[[dependencies.temperaturetrend]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.temperaturetrend]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.temperaturetrend]]
+modId="cold_sweat"
+type="required"
+versionRange="[2.4.5,)"
+ordering="AFTER"
+side="CLIENT"
