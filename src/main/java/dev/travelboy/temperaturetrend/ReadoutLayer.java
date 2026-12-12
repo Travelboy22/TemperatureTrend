@@ -19,8 +19,9 @@ import org.joml.Vector2i;
  *
  * <p>Registered as a GUI layer right above Cold Sweat's own {@code cold_sweat:body_temp} layer. It follows the
  * gauge wherever Cold Sweat puts it: Cold Sweat's body icon offset setting, and the higher spot the icon moves
- * to while the world temperature gauge is visible. Numbers are on Cold Sweat's body scale (0 normal, 100 or
- * -100 hurts) and coloured the way Cold Sweat colours its own body readout.
+ * to while the world temperature gauge is visible. Numbers are a human body temperature in degrees (see
+ * {@link BodyDegrees}), or Cold Sweat's plain body score if the config asks for it, and are coloured the way
+ * Cold Sweat colours its own body readout.
  *
  * <p>No thermometer is needed: the player feels their own body temperature. Cold Sweat's thermometer rule
  * still applies to its world temperature gauge.
@@ -64,10 +65,20 @@ public final class ReadoutLayer {
         int y = graphics.guiHeight() - iconOffset + iconPos.y() - 13 + TrendConfig.READOUT_Y.get();
 
         Font font = mc.font;
-        int now = (int) Math.round(BodyTrend.current());
-        int soon = (int) Math.round(BodyTrend.heading());
-        String nowText = Integer.toString(now);
-        String soonText = Integer.toString(soon);
+        double nowScore = BodyTrend.current();
+        double soonScore = BodyTrend.heading();
+        // Colours follow the rounded score, so 0.3 still reads as neutral.
+        int now = (int) Math.round(nowScore);
+        int soon = (int) Math.round(soonScore);
+        String nowText, soonText;
+        if (TrendConfig.READOUT_UNITS.get() == TrendConfig.ReadoutUnits.DEGREES) {
+            // "37.4 -> 39.1°C": the unit once, at the end, keeps it short.
+            nowText = BodyDegrees.number(nowScore);
+            soonText = BodyDegrees.number(soonScore) + BodyDegrees.unit();
+        } else {
+            nowText = Integer.toString(now);
+            soonText = Integer.toString(soon);
+        }
         // "%s -> %s" by default; the separator comes from the lang file so it can be translated.
         String separator = Component.translatable("temperaturetrend.readout.separator").getString();
 

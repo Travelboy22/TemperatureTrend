@@ -5,11 +5,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Client config, saved as {@code config/temperaturetrend-client.toml}.
  *
- * <p>All values are on Cold Sweat's own body temperature scale: 0 is normal, Cold Sweat starts hurting the
+ * <p>All numbers here are on Cold Sweat's own body temperature scale (the readout can show degrees instead): 0 is normal, Cold Sweat starts hurting the
  * player at 100 or -100, and the value stops at 150 or -150. Speeds are in those points per second.
  */
 public final class TrendConfig {
     public enum ReadoutMode { SHIFT, ALWAYS, NEVER }
+    public enum ReadoutUnits { DEGREES, SCORE }
 
     public static final ModConfigSpec SPEC;
 
@@ -19,6 +20,7 @@ public final class TrendConfig {
     public static final ModConfigSpec.DoubleValue FAST_FROM;
     public static final ModConfigSpec.IntValue SAMPLE_TICKS;
     public static final ModConfigSpec.EnumValue<ReadoutMode> READOUT_MODE;
+    public static final ModConfigSpec.EnumValue<ReadoutUnits> READOUT_UNITS;
     public static final ModConfigSpec.IntValue FORECAST_SECONDS;
     public static final ModConfigSpec.IntValue READOUT_X;
     public static final ModConfigSpec.IntValue READOUT_Y;
@@ -50,6 +52,11 @@ public final class TrendConfig {
         READOUT_MODE = b.comment("When the readout is shown: SHIFT while a Shift key is held, ALWAYS, or NEVER.",
                         "Default: SHIFT")
                 .defineEnum("mode", ReadoutMode.SHIFT);
+        READOUT_UNITS = b.comment("DEGREES shows a human body temperature: 37.0 C (98.6 F) is normal, Cold Sweat starts hurting",
+                        "at 40.0 C (104 F) hot and 35.0 C (95 F) cold. Celsius or Fahrenheit follows Cold Sweat's own setting.",
+                        "SCORE shows Cold Sweat's plain body number instead: 0 normal, 100 or -100 hurts.",
+                        "Default: DEGREES")
+                .defineEnum("units", ReadoutUnits.DEGREES);
         FORECAST_SECONDS = b.comment("How far ahead the second number looks, in seconds, at the current speed.",
                         "It never goes past where Cold Sweat would stop: 150 or -150, or back to normal once you are comfortable.",
                         "Default: 30, range 1 to 600")

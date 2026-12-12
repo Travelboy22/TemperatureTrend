@@ -9,6 +9,7 @@
   "temperaturetrend.configuration.sampleTicks": "Measured over (ticks)",
   "temperaturetrend.configuration.readout": "Readout",
   "temperaturetrend.configuration.mode": "Show readout",
+  "temperaturetrend.configuration.units": "Readout units",
   "temperaturetrend.configuration.forecastSeconds": "Look ahead (seconds)",
   "temperaturetrend.configuration.offsetX": "Readout X offset",
   "temperaturetrend.configuration.offsetY": "Readout Y offset"

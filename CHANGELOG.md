@@ -1,3 +1,9 @@
+# Temperature Trend 1.1.0 (NeoForge 1.21.1)
+
+- The Shift readout now shows your body temperature in degrees, for example `38.3 -> 40.0°C`. 37.0°C (98.6°F) is normal, and Cold Sweat starts hurting you at 40.0°C (104°F) hot or 35.0°C (95°F) cold.
+- Celsius or Fahrenheit follows Cold Sweat's own setting.
+- New config option `readout.units`: set it to `SCORE` to see Cold Sweat's plain body score as before.
+
 # Temperature Trend 1.0.0 (NeoForge 1.21.1)
 
 First release.

@@ -10,9 +10,26 @@ Cold Sweat tells you how hot or cold you are. Temperature Trend tells you which 
   heat level, its bobbing when you are in danger and its fill animation, so you still see how hot or cold you are
   at a glance.
 - **Readout on Shift.** Hold Shift and two numbers appear just above the gauge: your body temperature now, and
-  where it is heading, for example `42 -> 100`. The numbers use Cold Sweat's own body temperature scale, the same
-  one as its gauge number: 0 is normal, at 100 or -100 you start taking damage, and it stops at 150 or -150.
-  Warm values are orange, cold values blue, like Cold Sweat's own readout.
+  where it is heading, as a body temperature in degrees, for example `38.3 -> 40.0°C`. Celsius or Fahrenheit
+  follows Cold Sweat's own setting, the same one its thermometer uses. Warm values are orange, cold values blue,
+  like Cold Sweat's own readout.
+
+### What the degrees mean
+
+Cold Sweat's body temperature is a score with no unit: 0 is normal, at 100 or -100 you start taking damage, and
+it stops at 150 or -150. Temperature Trend turns it into a real body temperature by pinning Cold Sweat's damage
+points to where a real body is in danger:
+
+| Cold Sweat score | Celsius | Fahrenheit | |
+|---|---|---|---|
+| 150 | 41.5 | 106.7 | Cold Sweat's hottest |
+| 100 | 40.0 | 104.0 | Heatstroke starts, Cold Sweat starts hurting |
+| 0 | 37.0 | 98.6 | Normal |
+| -100 | 35.0 | 95.0 | Hypothermia starts, Cold Sweat starts hurting |
+| -150 | 34.0 | 93.2 | Cold Sweat's coldest |
+
+It is a straight line on each side of normal. Set `readout.units` to `SCORE` to see Cold Sweat's plain score
+instead.
 
 No thermometer is needed for either: you can always feel your own body temperature. Cold Sweat's thermometer rule
 still applies to its world temperature gauge.
@@ -44,6 +61,7 @@ Client config: `config/temperaturetrend-client.toml`, also editable in game from
 | `arrow.fastFrom` | `3.0` | 0.0 to 100.0 | From this speed (points per second) the double arrow shows. |
 | `arrow.sampleTicks` | `20` | 5 to 200 | Ticks of history the speed is measured over. Longer is calmer but slower to react. |
 | `readout.mode` | `SHIFT` | `SHIFT`, `ALWAYS`, `NEVER` | When the readout shows. |
+| `readout.units` | `DEGREES` | `DEGREES`, `SCORE` | Body temperature in degrees (unit from Cold Sweat's setting), or Cold Sweat's plain score. |
 | `readout.forecastSeconds` | `30` | 1 to 600 | How far ahead the second number looks. |
 | `readout.offsetX` | `0` | -1000 to 1000 | Moves the readout sideways, in GUI pixels. |
 | `readout.offsetY` | `0` | -1000 to 1000 | Moves the readout up or down, in GUI pixels (negative is up). |
